@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Youth Soccer League Portal
 
-## Getting Started
+A centralized league portal for a youth soccer league, built with Next.js 14+ and Firebase.
 
-First, run the development server:
+## Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Public Views**:
+  - **Home**: League announcements and quick links.
+  - **Standings**: League table with points, goal difference, and form.
+  - **Teams**: Browse all teams and view rosters.
+  - **Players**: Detailed player profiles with stats and video links.
+  - **Scout Search**: Filter players by position, team, and name.
+- **Admin Dashboard**:
+  - **Authentication**: Secure login for admins.
+  - **Database Tools**: Seed the database with sample data.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tech Stack
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Frontend**: Next.js (App Router), TypeScript, CSS Modules (with custom Design System).
+- **Backend**: Firebase (Auth, Firestore).
+- **Styling**: Custom CSS variables for a premium, responsive design.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Setup Instructions
 
-## Learn More
+1. **Clone the repository**:
+   ```bash
+   git clone <repo-url>
+   cd soccer-app
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Configure Firebase**:
+   - Create a project in the [Firebase Console](https://console.firebase.google.com/).
+   - Enable **Authentication** (Email/Password).
+   - Enable **Firestore Database**.
+   - Copy your Firebase config keys.
+   - Create a `.env.local` file based on `env.example` and paste your keys.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+5. **Seed the Database**:
+   - Go to `http://localhost:3000/login` and sign in (create a user in Firebase Console first if needed, or use the sign-up flow if implemented).
+   - Navigate to `/admin/seed` (or access via Admin Dashboard).
+   - Click "Seed Database" to populate Firestore with sample teams and players.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Project Structure
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app`: Next.js App Router pages.
+- `src/components`: Reusable UI components.
+- `src/lib`: Firebase config and helper functions.
+- `src/types`: TypeScript interfaces.
+- `src/styles`: Global styles.
+
+## Design System
+
+The app uses a custom design system defined in `src/app/globals.css`, featuring:
+- **Colors**: Royal Blue (`#2563eb`) and Emerald Green (`#10b981`) accents on a dark Slate background.
+- **Typography**: "Outfit" font from Google Fonts.
+- **Components**: Reusable classes for Cards, Buttons, and Badges.
