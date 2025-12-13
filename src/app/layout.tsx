@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import BottomNav from "@/components/BottomNav";
 import { AuthProvider } from "@/context/AuthContext";
@@ -50,6 +51,7 @@ export default function RootLayout({
           </main>
           <BottomNav />
         </AuthProvider>
+        <Analytics />
       </body>
     </html>
   );
